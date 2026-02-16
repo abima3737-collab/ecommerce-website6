@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Product Details</title>
+
+<style>
+*{box-sizing:border-box;font-family:Arial,sans-serif;}
+body {
+  margin:0;
+  background: linear-gradient(to right, #121212, #1a1a2e);
+  color:#fff;
+}
+
+/* HEADER */
+header{
+  background:#000;
+  padding:15px 20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+.logo{font-size:22px;font-weight:bold;color:#0ff;}
+.nav a{
+  display:inline-block;
+  padding:8px 15px;
+  border-radius:20px;
+  background:#0ff;
+  color:#000;
+  font-weight:bold;
+  text-decoration:none;
+  margin-left:10px;
+}
+
+/* PRODUCT DETAILS */
+.product-details{
+  display:flex;
+  flex-wrap:wrap;
+  gap:40px;
+  padding:30px;
+  margin:0 30px;
+}
+
+.product-image{
+  flex:1;
+  min-width:300px;
+}
+
+.product-image img{
+  width:100%;
+  border-radius:12px;
+}
+
+.product-info{
+  flex:1;
+  min-width:300px;
+}
+
+.product-info h1{
+  margin-bottom:10px;
+}
+
+.product-info p.price{
+  font-size:24px;
+  font-weight:bold;
+  color:#0ff;
+}
+
+.product-info p.old-price{
+  text-decoration: line-through;
+  color:#888;
+  margin-left:10px;
+  font-weight:normal;
+}
+
+.product-info p.discount{
+  color:green;
+  font-weight:bold;
+}
+
+.product-info button{
+  padding:12px 25px;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  margin-right:10px;
+  margin-top:15px;
+  font-weight:bold;
+}
+
+#addCartBtn{background:#0ff;color:#000;}
+#buyNowBtn{background:orange;color:#000;}
+</style>
+
+</head>
+<body>
+
+<header>
+  <div class="logo">My Gadget Store</div>
+  <div class="nav">
+    <a href="index.html">🏠 Home</a>
+    <a href="wishlist.html">❤️ Wishlist</a>
+    <a href="cart.html">🛒 Cart</a>
+  </div>
+</header>
+
+<section class="product-details">
+  <div class="product-image">
+    <img id="productImage" src="" alt="Product Image">
+  </div>
+  <div class="product-info">
+    <h1 id="productName">Product Name</h1>
+    <p class="price" id="productPrice">₹0</p>
+    <p class="discount" id="productDiscount">20% OFF</p>
+    <p class="old-price" id="productOldPrice">₹0</p>
+    <p id="productDescription">Product description goes here.</p>
+    <button id="addCartBtn">Add to Cart</button>
+    <button id="buyNowBtn">Buy Now</button>
+  </div>
+</section>
+
+<script>
+function loadProduct() {
+  const product = JSON.parse(localStorage.getItem('selectedProduct'));
+
+  if(!product){
+    alert("No product selected!");
+    window.location.href = "index.html";
+    return;
+  }
+
+  document.getElementById('productName').innerText = product.name;
+  document.getElementById('productPrice').innerText = `₹${product.price}`;
+  document.getElementById('productOldPrice').innerText = `₹${Math.round(product.price*1.2)}`; // Old price = 20% more
+  document.getElementById('productImage').src = product.img;
+  document.getElementById('productDescription').innerText = `Experience powerful performance with the latest ${product.name}. Perfect for gaming, photography, and daily use.`;
+}
+
+function addToCart(){
+  const product = JSON.parse(localStorage.getItem('selectedProduct'));
+  let cart = JSON.parse(localStorage.getItem('cart')) || [];
+  cart.push(product);
+  localStorage.setItem('cart', JSON.stringify(cart));
+  alert("Added to Cart 🛒");
+}
+
+function buyNow(){
+  addToCart();
+  window.location.href = "checkout.html";
+}
+
+document.getElementById('addCartBtn').addEventListener('click', addToCart);
+document.getElementById('buyNowBtn').addEventListener('click', buyNow);
+
+window.onload = loadProduct;
+</script>
+
+</body>
+</html>

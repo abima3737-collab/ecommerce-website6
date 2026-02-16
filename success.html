@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Success</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+
+.success-box{
+  background:#1c1c1c;
+  padding:40px;
+  border-radius:12px;
+  text-align:center;
+  width:90%;
+  max-width:500px;
+  box-shadow:0 0 20px rgba(0,255,255,0.2);
+}
+
+h1{
+  color:#0ff;
+  margin-bottom:10px;
+}
+
+.order-id{
+  font-size:18px;
+  margin:10px 0;
+  color:#0ff;
+}
+
+p{
+  color:#ccc;
+}
+
+button{
+  margin-top:15px;
+  padding:12px 20px;
+  border:none;
+  border-radius:6px;
+  font-weight:bold;
+  cursor:pointer;
+  margin-right:10px;
+}
+
+.home-btn{
+  background:#0ff;
+}
+
+.orders-btn{
+  background:orange;
+}
+
+button:hover{
+  opacity:0.9;
+}
+</style>
+</head>
+
+<body>
+
+<div class="success-box">
+  <h1>🎉 Order Placed Successfully!</h1>
+  <p>Thank you for shopping with us.</p>
+  
+  <div class="order-id" id="orderID"></div>
+  <div id="orderDate"></div>
+
+  <p>Your order is being processed and will be delivered soon.</p>
+
+  <button class="home-btn" onclick="goHome()">Go to Home</button>
+  <button class="orders-btn" onclick="viewOrders()">View Orders</button>
+</div>
+
+<script>
+// Get Order ID from URL
+const params = new URLSearchParams(window.location.search);
+const orderID = params.get("order");
+
+// Load last order
+let orders = JSON.parse(localStorage.getItem("orders")) || [];
+let lastOrder = orders[orders.length - 1];
+
+if(orderID){
+  document.getElementById("orderID").innerText = "Order ID: " + orderID;
+}
+
+if(lastOrder){
+  document.getElementById("orderDate").innerText = 
+    "Order Date: " + lastOrder.date;
+}
+
+function goHome(){
+  window.location.href = "index.html";
+}
+
+function viewOrders(){
+  window.location.href = "orders.html";
+}
+
+
+</script>
+
+</body>
+</html>

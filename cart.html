@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Cart</title>
+
+<style>
+body{
+  margin:0;
+  font-family:Arial, sans-serif;
+  background:#111;
+  color:#fff;
+}
+
+header{
+  background:#000;
+  padding:15px;
+  text-align:center;
+  font-size:22px;
+  color:#0ff;
+}
+
+.cart-container{
+  padding:30px;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background:#1c1c1c;
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:10px;
+}
+
+.cart-item img{
+  width:80px;
+  height:80px;
+  object-fit:contain;
+  background:#000;
+  border-radius:8px;
+}
+
+.item-details{
+  flex:1;
+  margin-left:20px;
+}
+
+.item-details h3{
+  margin:0 0 5px 0;
+}
+
+.item-details p{
+  margin:0;
+  color:#0ff;
+}
+
+.quantity-input{
+  width:50px;
+  padding:5px;
+  border-radius:5px;
+  border:none;
+  text-align:center;
+  margin-right:10px;
+}
+
+.item-actions{
+  display:flex;
+  align-items:center;
+}
+
+.remove-btn{
+  background:red;
+  border:none;
+  padding:8px 12px;
+  color:#fff;
+  cursor:pointer;
+  border-radius:5px;
+}
+
+.total{
+  font-size:20px;
+  margin-top:20px;
+  color:#0ff;
+}
+
+.checkout{
+  margin-top:15px;
+  padding:10px 20px;
+  background:orange;
+  border:none;
+  cursor:pointer;
+  font-weight:bold;
+  border-radius:5px;
+  width:100%;
+  font-size:16px;
+}
+
+/* Delivery & Reviews */
+.section{
+  background:#1c1c1c;
+  padding:20px;
+  border-radius:10px;
+  margin-top:20px;
+}
+
+.section h3{
+  color:#0ff;
+  margin-bottom:10px;
+}
+
+.review-item{
+  background:#2a2a2a;
+  padding:10px;
+  border-radius:5px;
+  margin-bottom:10px;
+}
+
+/* Responsive */
+@media(max-width:600px){
+  .cart-item{
+    flex-direction:column;
+    align-items:flex-start;
+  }
+  .item-actions{
+    margin-top:10px;
+    width:100%;
+    justify-content:flex-end;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>🛒 My Cart</header>
+
+<div class="cart-container" id="cartContainer"></div>
+
+<div class="cart-container">
+  <div class="total" id="totalPrice">Total: ₹0</div>
+  <button class="checkout" onclick="goToCheckout()">Checkout</button>
+</div>
+
+<!-- Delivery Section -->
+<div class="cart-container section">
+  <h3>Delivery Information</h3>
+  <p>Standard Delivery: 3-5 business days.</p>
+  <p>Express Delivery: 1-2 business days (Extra charges apply).</p>
+  <p>Free delivery on orders above ₹5000.</p>
+</div>
+
+<!-- Reviews Section -->
+<div class="cart-container section">
+  <h3>Customer Reviews</h3>
+  <div class="review-item">
+    <p><strong>Abi M:</strong> Great products, fast delivery! ⭐⭐⭐⭐⭐</p>
+  </div>
+  <div class="review-item">
+    <p><strong>GUNA R:</strong> Good quality gadgets. Will buy again. ⭐⭐⭐⭐</p>
+  </div>
+  <div class="review-item">
+    <p><strong>KEERTHANA R:</strong> Satisfied with the service. ⭐⭐⭐⭐⭐</p>
+  </div>
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function loadCart(){
+  const container = document.getElementById("cartContainer");
+  container.innerHTML="";
+  let total = 0;
+
+  if(cart.length === 0){
+    container.innerHTML = "<p>Your cart is empty!</p>";
+  }
+
+  cart.forEach((item,index)=>{
+    let itemTotal = item.price * (item.quantity || 1);
+    total += itemTotal;
+
+    container.innerHTML += `
+      <div class="cart-item">
+        <img src="${item.img}" alt="${item.name}">
+        <div class="item-details">
+          <h3>${item.name}</h3>
+          <p>₹${item.price} x 
+            <input type="number" min="1" class="quantity-input" value="${item.quantity || 1}" onchange="updateQuantity(${index}, this.value)">
+          </p>
+        </div>
+        <div class="item-actions">
+          <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+        </div>
+      </div>
+    `;
+  });
+
+  document.getElementById("totalPrice").innerText = "Total: ₹" + total;
+}
+
+function removeItem(index){
+  cart.splice(index,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  loadCart();
+}
+
+function updateQuantity(index, value){
+  value = parseInt(value);
+  if(value < 1) value = 1;
+  cart[index].quantity = value;
+  localStorage.setItem("cart", JSON.stringify(cart));
+  loadCart();
+}
+
+function goToCheckout(){
+  if(cart.length === 0){
+    alert("Your cart is empty!");
+  } else {
+    window.location.href = "checkout.html";
+  }
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

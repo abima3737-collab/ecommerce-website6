@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wishlist</title>
+<style>
+body{background:#111;color:#fff;font-family:Arial;}
+.wishlist-item{display:flex;gap:20px;background:#1c1c1c;padding:15px;margin:15px;border-radius:10px;}
+img{width: 60px;}
+button{background:red;color:#fff;border:none;padding:8px;border-radius:5px;cursor:pointer;}
+</style>
+</head>
+<body>
+
+<h2 style="text-align:center;color:#0ff;">My Wishlist</h2>
+<div id="wishlistContainer"></div>
+
+<script>
+let wishlist=JSON.parse(localStorage.getItem("wishlist"))||[];
+
+function loadWishlist(){
+let c=document.getElementById("wishlistContainer");
+c.innerHTML="";
+
+if(wishlist.length===0){
+c.innerHTML="<p style='text-align:center;'>Wishlist empty</p>";
+return;
+}
+
+wishlist.forEach((item,i)=>{
+c.innerHTML+=`
+<div class="wishlist-item">
+<img src="${item.img}">
+<div>
+<h3>${item.name}</h3>
+<p>₹${item.price}</p>
+</div>
+<button onclick="removeItem(${i})">Remove</button>
+</div>
+`;
+});
+}
+
+function removeItem(i){
+wishlist.splice(i,1);
+localStorage.setItem("wishlist",JSON.stringify(wishlist));
+loadWishlist();
+}
+
+loadWishlist();
+</script>
+
+</body>
+</html>
